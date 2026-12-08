@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1450" viewBox="0 0 2000 1450" role="img" aria-labelledby="title description">
+  <title id="title">Care View Database ERD</title>
+  <desc id="description">Entity relationship diagram for the Care View MySQL database, including locations, users, providers, services, bookings, reviews, sessions, and notifications.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#12213a" flood-opacity=".10"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .bg { fill: #f5f8fc; }
+      .title { fill: #13233e; font-size: 34px; font-weight: 700; }
+      .subtitle { fill: #60728e; font-size: 16px; }
+      .section { fill: #73839c; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+      .card { fill: #fff; stroke: #dce5f0; stroke-width: 1.5; filter: url(#shadow); }
+      .head { fill: #eaf1fb; }
+      .headline { fill: #1e365c; font-size: 16px; font-weight: 700; }
+      .count { fill: #7a8ba5; font-size: 11px; }
+      .field { fill: #34445d; font-size: 12px; }
+      .type { fill: #8795a9; font-size: 11px; }
+      .key { font-size: 9px; font-weight: 800; }
+      .pk { fill: #fff; }
+      .fk { fill: #fff; }
+      .uq { fill: #fff; }
+      .badge-pk { fill: #d58b20; }
+      .badge-fk { fill: #4382d2; }
+      .badge-uq { fill: #7a63c7; }
+      .divider { stroke: #edf1f6; stroke-width: 1; }
+      .edge { fill: none; stroke: #7e94b3; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; opacity: .86; }
+      .edge-dot { fill: #fff; stroke: #6681a6; stroke-width: 1.6; }
+      .rel { fill: #607590; font-size: 10px; font-weight: 700; }
+      .rel-bg { fill: #f5f8fc; opacity: .94; }
+      .legend { fill: #34445d; font-size: 12px; }
+      .legend-title { fill: #1e365c; font-size: 12px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect class="bg" width="2000" height="1450"/>
+  <text class="title" x="1000" y="46" text-anchor="middle" direction="rtl">مخطط قاعدة بيانات Care View — ERD</text>
+  <text class="subtitle" x="1000" y="74" text-anchor="middle">MySQL 8 · الجداول الأساسية ومفاتيح الربط</text>
+
+  <text class="section" x="60" y="115">GEOGRAPHY</text>
+  <text class="section" x="480" y="195">ACCOUNTS &amp; BOOKINGS</text>
+  <text class="section" x="1030" y="55">PROVIDER MANAGEMENT</text>
+  <text class="section" x="1490" y="55">CATALOG &amp; OPERATIONS</text>
+
+  <!-- Relationships are drawn behind the entity cards. -->
+  <g aria-label="Relationships">
+    <path class="edge" d="M235 202 V255"/><circle class="edge-dot" cx="235" cy="202" r="3"/><circle class="edge-dot" cx="235" cy="255" r="3"/>
+    <path class="edge" d="M235 373 V450"/><circle class="edge-dot" cx="235" cy="373" r="3"/><circle class="edge-dot" cx="235" cy="450" r="3"/>
+    <path class="edge" d="M410 160 H435 V416 H480"/><circle class="edge-dot" cx="410" cy="160" r="3"/><circle class="edge-dot" cx="480" cy="416" r="3"/>
+    <path class="edge" d="M410 310 H450 V440 H480"/><circle class="edge-dot" cx="410" cy="310" r="3"/><circle class="edge-dot" cx="480" cy="440" r="3"/>
+    <path class="edge" d="M410 500 H465 V464 H480"/><circle class="edge-dot" cx="410" cy="500" r="3"/><circle class="edge-dot" cx="480" cy="464" r="3"/>
+    <path class="edge" d="M920 272 H980 V152 H1030"/><circle class="edge-dot" cx="920" cy="272" r="3"/><circle class="edge-dot" cx="1030" cy="152" r="3"/>
+    <path class="edge" d="M920 272 H985 V422 H1030"/><circle class="edge-dot" cx="920" cy="272" r="3"/><circle class="edge-dot" cx="1030" cy="422" r="3"/>
+    <path class="edge" d="M700 210 V180 H1010 V534 H1030"/><circle class="edge-dot" cx="700" cy="210" r="3"/><circle class="edge-dot" cx="1030" cy="534" r="3"/>
+    <path class="edge" d="M1450 398 H1470 V152 H1490"/><circle class="edge-dot" cx="1450" cy="398" r="3"/><circle class="edge-dot" cx="1490" cy="152" r="3"/>
+    <path class="edge" d="M1450 398 H1475 V782 H1490"/><circle class="edge-dot" cx="1450" cy="398" r="3"/><circle class="edge-dot" cx="1490" cy="782" r="3"/>
+    <path class="edge" d="M1240 606 V900"/><circle class="edge-dot" cx="1240" cy="606" r="3"/><circle class="edge-dot" cx="1240" cy="900" r="3"/>
+    <path class="edge" d="M1490 398 H1465 V982 H1450"/><circle class="edge-dot" cx="1490" cy="398" r="3"/><circle class="edge-dot" cx="1450" cy="982" r="3"/>
+    <path class="edge" d="M1490 398 H1460 V1066 H970 V930 H920"/><circle class="edge-dot" cx="1490" cy="398" r="3"/><circle class="edge-dot" cx="920" cy="930" r="3"/>
+    <path class="edge" d="M700 572 V800"/><circle class="edge-dot" cx="700" cy="572" r="3"/><circle class="edge-dot" cx="700" cy="800" r="3"/>
+    <path class="edge" d="M1150 606 H950 V906 H920"/><circle class="edge-dot" cx="1150" cy="606" r="3"/><circle class="edge-dot" cx="920" cy="906" r="3"/>
+    <path class="edge" d="M480 858 H430 V1132 H410"/><circle class="edge-dot" cx="480" cy="858" r="3"/><circle class="edge-dot" cx="410" cy="1132" r="3"/>
+    <path class="edge" d="M600 572 H420 V1156 H410"/><circle class="edge-dot" cx="600" cy="572" r="3"/><circle class="edge-dot" cx="410" cy="1156" r="3"/>
+    <path class="edge" d="M1030 570 H945 V1298 H450 V1180 H410"/><circle class="edge-dot" cx="1030" cy="570" r="3"/><circle class="edge-dot" cx="410" cy="1180" r="3"/>
+    <path class="edge" d="M900 572 H930 V1312 H1485 V1122 H1490"/><circle class="edge-dot" cx="900" cy="572" r="3"/><circle class="edge-dot" cx="1490" cy="1122" r="3"/>
+  </g>
+  <g aria-hidden="true">
+    <rect class="rel-bg" x="245" y="215" width="28" height="16" rx="5"/><text class="rel" x="259" y="227" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="245" y="395" width="28" height="16" rx="5"/><text class="rel" x="259" y="407" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="438" y="235" width="28" height="16" rx="5"/><text class="rel" x="452" y="247" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="452" y="330" width="28" height="16" rx="5"/><text class="rel" x="466" y="342" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="462" y="478" width="28" height="16" rx="5"/><text class="rel" x="476" y="490" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="944" y="199" width="28" height="16" rx="5"/><text class="rel" x="958" y="211" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="990" y="356" width="28" height="16" rx="5"/><text class="rel" x="1004" y="368" text-anchor="middle">1:1</text>
+    <rect class="rel-bg" x="920" y="156" width="55" height="16" rx="5"/><text class="rel" x="947" y="168" text-anchor="middle">verified_by</text>
+    <rect class="rel-bg" x="1472" y="286" width="28" height="16" rx="5"/><text class="rel" x="1486" y="298" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="1482" y="604" width="28" height="16" rx="5"/><text class="rel" x="1496" y="616" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="1248" y="735" width="28" height="16" rx="5"/><text class="rel" x="1262" y="747" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="1468" y="850" width="28" height="16" rx="5"/><text class="rel" x="1482" y="862" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="1200" y="1054" width="28" height="16" rx="5"/><text class="rel" x="1214" y="1066" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="708" y="674" width="28" height="16" rx="5"/><text class="rel" x="722" y="686" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="954" y="742" width="28" height="16" rx="5"/><text class="rel" x="968" y="754" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="431" y="1000" width="28" height="16" rx="5"/><text class="rel" x="445" y="1012" text-anchor="middle">1:1</text>
+    <rect class="rel-bg" x="442" y="770" width="28" height="16" rx="5"/><text class="rel" x="456" y="782" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="946" y="1250" width="28" height="16" rx="5"/><text class="rel" x="960" y="1262" text-anchor="middle">1:N</text>
+    <rect class="rel-bg" x="1110" y="1277" width="28" height="16" rx="5"/><text class="rel" x="1124" y="1289" text-anchor="middle">1:N</text>
+  </g>
+
+  <!-- Geography -->
+  <g transform="translate(60 90)">
+    <rect class="card" width="350" height="112" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">governorates</text><text class="count" x="334" y="29" text-anchor="end">2 fields</text>
+    <line class="divider" x1="0" y1="78" x2="350" y2="78"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="94">name</text><text class="type" x="334" y="94" text-anchor="end">VARCHAR(120) · UNIQUE</text>
+  </g>
+  <g transform="translate(60 255)">
+    <rect class="card" width="350" height="118" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">districts</text><text class="count" x="334" y="29" text-anchor="end">3 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">governorate_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">name</text><text class="type" x="334" y="116" text-anchor="end">VARCHAR(120) · UQ per governorate</text>
+  </g>
+  <g transform="translate(60 450)">
+    <rect class="card" width="350" height="118" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">villages</text><text class="count" x="334" y="29" text-anchor="end">3 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">district_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">name</text><text class="type" x="334" y="116" text-anchor="end">VARCHAR(120) · UQ per district</text>
+  </g>
+
+  <!-- Accounts and booking flow -->
+  <g transform="translate(480 210)">
+    <rect class="card" width="440" height="362" rx="12"/><path class="head" d="M72 0 H428 Q440 0 440 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">users</text><text class="count" x="424" y="29" text-anchor="end">13 fields</text>
+    <line class="divider" x1="0" y1="70" x2="440" y2="70"/><line class="divider" x1="0" y1="94" x2="440" y2="94"/><line class="divider" x1="0" y1="118" x2="440" y2="118"/><line class="divider" x1="0" y1="142" x2="440" y2="142"/><line class="divider" x1="0" y1="166" x2="440" y2="166"/><line class="divider" x1="0" y1="190" x2="440" y2="190"/><line class="divider" x1="0" y1="214" x2="440" y2="214"/><line class="divider" x1="0" y1="238" x2="440" y2="238"/><line class="divider" x1="0" y1="262" x2="440" y2="262"/><line class="divider" x1="0" y1="286" x2="440" y2="286"/><line class="divider" x1="0" y1="310" x2="440" y2="310"/><line class="divider" x1="0" y1="334" x2="440" y2="334"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="424" y="68" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="92">name</text><text class="type" x="424" y="92" text-anchor="end">VARCHAR(120)</text>
+    <text class="field" x="44" y="116">email</text><rect class="badge-uq" x="82" y="103" width="22" height="16" rx="4"/><text class="key uq" x="93" y="115" text-anchor="middle">UQ</text><text class="type" x="424" y="116" text-anchor="end">VARCHAR(254)</text>
+    <text class="field" x="44" y="140">password_hash</text><text class="type" x="424" y="140" text-anchor="end">VARCHAR(255)</text>
+    <text class="field" x="44" y="164">phone</text><text class="type" x="424" y="164" text-anchor="end">VARCHAR(30) NULL</text>
+    <text class="field" x="44" y="188">role</text><text class="type" x="424" y="188" text-anchor="end">ENUM</text>
+    <rect class="badge-fk" x="14" y="199" width="22" height="16" rx="4"/><text class="key fk" x="25" y="211" text-anchor="middle">FK</text><text class="field" x="44" y="212">governorate_id</text><text class="type" x="424" y="212" text-anchor="end">INT UNSIGNED NULL</text>
+    <rect class="badge-fk" x="14" y="223" width="22" height="16" rx="4"/><text class="key fk" x="25" y="235" text-anchor="middle">FK</text><text class="field" x="44" y="236">district_id</text><text class="type" x="424" y="236" text-anchor="end">INT UNSIGNED NULL</text>
+    <rect class="badge-fk" x="14" y="247" width="22" height="16" rx="4"/><text class="key fk" x="25" y="259" text-anchor="middle">FK</text><text class="field" x="44" y="260">village_id</text><text class="type" x="424" y="260" text-anchor="end">INT UNSIGNED NULL</text>
+    <text class="field" x="44" y="284">is_active</text><text class="type" x="424" y="284" text-anchor="end">BOOLEAN</text>
+    <text class="field" x="44" y="308">deleted_at</text><text class="type" x="424" y="308" text-anchor="end">DATETIME NULL</text>
+    <text class="field" x="44" y="332">created_at</text><text class="type" x="424" y="332" text-anchor="end">TIMESTAMP</text>
+    <text class="field" x="44" y="356">updated_at</text><text class="type" x="424" y="356" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(480 800)">
+    <rect class="card" width="440" height="386" rx="12"/><path class="head" d="M72 0 H428 Q440 0 440 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">bookings</text><text class="count" x="424" y="29" text-anchor="end">14 fields</text>
+    <line class="divider" x1="0" y1="70" x2="440" y2="70"/><line class="divider" x1="0" y1="94" x2="440" y2="94"/><line class="divider" x1="0" y1="118" x2="440" y2="118"/><line class="divider" x1="0" y1="142" x2="440" y2="142"/><line class="divider" x1="0" y1="166" x2="440" y2="166"/><line class="divider" x1="0" y1="190" x2="440" y2="190"/><line class="divider" x1="0" y1="214" x2="440" y2="214"/><line class="divider" x1="0" y1="238" x2="440" y2="238"/><line class="divider" x1="0" y1="262" x2="440" y2="262"/><line class="divider" x1="0" y1="286" x2="440" y2="286"/><line class="divider" x1="0" y1="310" x2="440" y2="310"/><line class="divider" x1="0" y1="334" x2="440" y2="334"/><line class="divider" x1="0" y1="358" x2="440" y2="358"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="424" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">customer_id</text><text class="type" x="424" y="92" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="103" width="22" height="16" rx="4"/><text class="key fk" x="25" y="115" text-anchor="middle">FK</text><text class="field" x="44" y="116">provider_id</text><text class="type" x="424" y="116" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="127" width="22" height="16" rx="4"/><text class="key fk" x="25" y="139" text-anchor="middle">FK</text><text class="field" x="44" y="140">service_id</text><text class="type" x="424" y="140" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="164">start_at</text><text class="type" x="424" y="164" text-anchor="end">DATETIME</text>
+    <text class="field" x="44" y="188">end_at</text><text class="type" x="424" y="188" text-anchor="end">DATETIME</text>
+    <text class="field" x="44" y="212">status</text><text class="type" x="424" y="212" text-anchor="end">ENUM</text>
+    <text class="field" x="44" y="236">price</text><text class="type" x="424" y="236" text-anchor="end">DECIMAL(10,2)</text>
+    <text class="field" x="44" y="260">address</text><text class="type" x="424" y="260" text-anchor="end">VARCHAR(500)</text>
+    <text class="field" x="44" y="284">notes</text><text class="type" x="424" y="284" text-anchor="end">TEXT NULL</text>
+    <text class="field" x="44" y="308">cancel_reason</text><text class="type" x="424" y="308" text-anchor="end">TEXT NULL</text>
+    <text class="field" x="44" y="332">completed_at</text><text class="type" x="424" y="332" text-anchor="end">DATETIME NULL</text>
+    <text class="field" x="44" y="356">created_at</text><text class="type" x="424" y="356" text-anchor="end">TIMESTAMP</text>
+    <text class="field" x="44" y="380">updated_at</text><text class="type" x="424" y="380" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(60 1050)">
+    <rect class="card" width="350" height="242" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">reviews</text><text class="count" x="334" y="29" text-anchor="end">8 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/><line class="divider" x1="0" y1="118" x2="350" y2="118"/><line class="divider" x1="0" y1="142" x2="350" y2="142"/><line class="divider" x1="0" y1="166" x2="350" y2="166"/><line class="divider" x1="0" y1="190" x2="350" y2="190"/><line class="divider" x1="0" y1="214" x2="350" y2="214"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><rect class="badge-uq" x="40" y="79" width="22" height="16" rx="4"/><text class="key uq" x="51" y="91" text-anchor="middle">UQ</text><text class="field" x="70" y="92">booking_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="103" width="22" height="16" rx="4"/><text class="key fk" x="25" y="115" text-anchor="middle">FK</text><text class="field" x="44" y="116">customer_id</text><text class="type" x="334" y="116" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="127" width="22" height="16" rx="4"/><text class="key fk" x="25" y="139" text-anchor="middle">FK</text><text class="field" x="44" y="140">provider_id</text><text class="type" x="334" y="140" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="164">rating</text><text class="type" x="334" y="164" text-anchor="end">TINYINT UNSIGNED</text>
+    <text class="field" x="44" y="188">comment</text><text class="type" x="334" y="188" text-anchor="end">TEXT NULL</text>
+    <text class="field" x="44" y="212">created_at</text><text class="type" x="334" y="212" text-anchor="end">TIMESTAMP</text>
+    <text class="field" x="44" y="236">updated_at</text><text class="type" x="334" y="236" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <!-- Provider management -->
+  <g transform="translate(1030 70)">
+    <rect class="card" width="420" height="170" rx="12"/><path class="head" d="M72 0 H408 Q420 0 420 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">auth_sessions</text><text class="count" x="404" y="29" text-anchor="end">5 fields</text>
+    <line class="divider" x1="0" y1="70" x2="420" y2="70"/><line class="divider" x1="0" y1="94" x2="420" y2="94"/><line class="divider" x1="0" y1="118" x2="420" y2="118"/><line class="divider" x1="0" y1="142" x2="420" y2="142"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="404" y="68" text-anchor="end">CHAR(36)</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">user_id</text><text class="type" x="404" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">expires_at</text><text class="type" x="404" y="116" text-anchor="end">DATETIME</text>
+    <text class="field" x="44" y="140">revoked_at</text><text class="type" x="404" y="140" text-anchor="end">DATETIME NULL</text>
+    <text class="field" x="44" y="164">created_at</text><text class="type" x="404" y="164" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(1030 340)">
+    <rect class="card" width="420" height="266" rx="12"/><path class="head" d="M72 0 H408 Q420 0 420 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">providers</text><text class="count" x="404" y="29" text-anchor="end">9 fields</text>
+    <line class="divider" x1="0" y1="70" x2="420" y2="70"/><line class="divider" x1="0" y1="94" x2="420" y2="94"/><line class="divider" x1="0" y1="118" x2="420" y2="118"/><line class="divider" x1="0" y1="142" x2="420" y2="142"/><line class="divider" x1="0" y1="166" x2="420" y2="166"/><line class="divider" x1="0" y1="190" x2="420" y2="190"/><line class="divider" x1="0" y1="214" x2="420" y2="214"/><line class="divider" x1="0" y1="238" x2="420" y2="238"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="404" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><rect class="badge-uq" x="40" y="79" width="22" height="16" rx="4"/><text class="key uq" x="51" y="91" text-anchor="middle">UQ</text><text class="field" x="70" y="92">user_id</text><text class="type" x="404" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">bio</text><text class="type" x="404" y="116" text-anchor="end">TEXT NULL</text>
+    <text class="field" x="44" y="140">verification_status</text><text class="type" x="404" y="140" text-anchor="end">ENUM</text>
+    <text class="field" x="44" y="164">verification_notes</text><text class="type" x="404" y="164" text-anchor="end">TEXT NULL</text>
+    <rect class="badge-fk" x="14" y="175" width="22" height="16" rx="4"/><text class="key fk" x="25" y="187" text-anchor="middle">FK</text><text class="field" x="44" y="188">verified_by</text><text class="type" x="404" y="188" text-anchor="end">INT UNSIGNED NULL</text>
+    <text class="field" x="44" y="212">verified_at</text><text class="type" x="404" y="212" text-anchor="end">DATETIME NULL</text>
+    <text class="field" x="44" y="236">created_at</text><text class="type" x="404" y="236" text-anchor="end">TIMESTAMP</text>
+    <text class="field" x="44" y="260">updated_at</text><text class="type" x="404" y="260" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(1030 900)">
+    <rect class="card" width="420" height="122" rx="12"/><path class="head" d="M72 0 H408 Q420 0 420 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">provider_services</text><text class="count" x="404" y="29" text-anchor="end">3 fields · junction</text>
+    <line class="divider" x1="0" y1="70" x2="420" y2="70"/><line class="divider" x1="0" y1="94" x2="420" y2="94"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><rect class="badge-fk" x="40" y="55" width="22" height="16" rx="4"/><text class="key fk" x="51" y="67" text-anchor="middle">FK</text><text class="field" x="70" y="68">provider_id</text><text class="type" x="404" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-pk" x="14" y="79" width="22" height="16" rx="4"/><text class="key pk" x="25" y="91" text-anchor="middle">PK</text><rect class="badge-fk" x="40" y="79" width="22" height="16" rx="4"/><text class="key fk" x="51" y="91" text-anchor="middle">FK</text><text class="field" x="70" y="92">service_id</text><text class="type" x="404" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">price</text><text class="type" x="404" y="116" text-anchor="end">DECIMAL(10,2)</text>
+  </g>
+
+  <!-- Catalog and operations -->
+  <g transform="translate(1490 70)">
+    <rect class="card" width="350" height="194" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">provider_certificates</text><text class="count" x="334" y="29" text-anchor="end">6 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/><line class="divider" x1="0" y1="118" x2="350" y2="118"/><line class="divider" x1="0" y1="142" x2="350" y2="142"/><line class="divider" x1="0" y1="166" x2="350" y2="166"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">provider_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">url</text><text class="type" x="334" y="116" text-anchor="end">VARCHAR(2048)</text>
+    <text class="field" x="44" y="140">public_id</text><text class="type" x="334" y="140" text-anchor="end">VARCHAR(255)</text>
+    <text class="field" x="44" y="164">original_name</text><text class="type" x="334" y="164" text-anchor="end">VARCHAR(255)</text>
+    <text class="field" x="44" y="188">created_at</text><text class="type" x="334" y="188" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(1490 340)">
+    <rect class="card" width="350" height="242" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">services</text><text class="count" x="334" y="29" text-anchor="end">8 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/><line class="divider" x1="0" y1="118" x2="350" y2="118"/><line class="divider" x1="0" y1="142" x2="350" y2="142"/><line class="divider" x1="0" y1="166" x2="350" y2="166"/><line class="divider" x1="0" y1="190" x2="350" y2="190"/><line class="divider" x1="0" y1="214" x2="350" y2="214"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="92">name</text><rect class="badge-uq" x="82" y="79" width="22" height="16" rx="4"/><text class="key uq" x="93" y="91" text-anchor="middle">UQ</text><text class="type" x="334" y="92" text-anchor="end">VARCHAR(120)</text>
+    <text class="field" x="44" y="116">description</text><text class="type" x="334" y="116" text-anchor="end">TEXT NULL</text>
+    <text class="field" x="44" y="140">base_price</text><text class="type" x="334" y="140" text-anchor="end">DECIMAL(10,2)</text>
+    <text class="field" x="44" y="164">duration_minutes</text><text class="type" x="334" y="164" text-anchor="end">SMALLINT UNSIGNED</text>
+    <text class="field" x="44" y="188">is_active</text><text class="type" x="334" y="188" text-anchor="end">BOOLEAN</text>
+    <text class="field" x="44" y="212">created_at</text><text class="type" x="334" y="212" text-anchor="end">TIMESTAMP</text>
+    <text class="field" x="44" y="236">updated_at</text><text class="type" x="334" y="236" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g transform="translate(1490 700)">
+    <rect class="card" width="350" height="170" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">provider_availability</text><text class="count" x="334" y="29" text-anchor="end">5 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/><line class="divider" x1="0" y1="118" x2="350" y2="118"/><line class="divider" x1="0" y1="142" x2="350" y2="142"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">provider_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">weekday</text><text class="type" x="334" y="116" text-anchor="end">TINYINT UNSIGNED</text>
+    <text class="field" x="44" y="140">start_time</text><text class="type" x="334" y="140" text-anchor="end">TIME</text>
+    <text class="field" x="44" y="164">end_time</text><text class="type" x="334" y="164" text-anchor="end">TIME</text>
+  </g>
+  <g transform="translate(1490 1040)">
+    <rect class="card" width="350" height="266" rx="12"/><path class="head" d="M72 0 H338 Q350 0 350 12 V46 H0 V12 Q0 0 12 0 Z"/>
+    <text class="headline" x="16" y="29">notifications</text><text class="count" x="334" y="29" text-anchor="end">9 fields</text>
+    <line class="divider" x1="0" y1="70" x2="350" y2="70"/><line class="divider" x1="0" y1="94" x2="350" y2="94"/><line class="divider" x1="0" y1="118" x2="350" y2="118"/><line class="divider" x1="0" y1="142" x2="350" y2="142"/><line class="divider" x1="0" y1="166" x2="350" y2="166"/><line class="divider" x1="0" y1="190" x2="350" y2="190"/><line class="divider" x1="0" y1="214" x2="350" y2="214"/><line class="divider" x1="0" y1="238" x2="350" y2="238"/>
+    <rect class="badge-pk" x="14" y="55" width="22" height="16" rx="4"/><text class="key pk" x="25" y="67" text-anchor="middle">PK</text><text class="field" x="44" y="68">id</text><text class="type" x="334" y="68" text-anchor="end">INT UNSIGNED</text>
+    <rect class="badge-fk" x="14" y="79" width="22" height="16" rx="4"/><text class="key fk" x="25" y="91" text-anchor="middle">FK</text><text class="field" x="44" y="92">user_id</text><text class="type" x="334" y="92" text-anchor="end">INT UNSIGNED</text>
+    <text class="field" x="44" y="116">type</text><text class="type" x="334" y="116" text-anchor="end">VARCHAR(50)</text>
+    <text class="field" x="44" y="140">title</text><text class="type" x="334" y="140" text-anchor="end">VARCHAR(255)</text>
+    <text class="field" x="44" y="164">message</text><text class="type" x="334" y="164" text-anchor="end">VARCHAR(1000)</text>
+    <text class="field" x="44" y="188">data</text><text class="type" x="334" y="188" text-anchor="end">JSON NULL</text>
+    <text class="field" x="44" y="212">is_read</text><text class="type" x="334" y="212" text-anchor="end">BOOLEAN</text>
+    <text class="field" x="44" y="236">read_at</text><text class="type" x="334" y="236" text-anchor="end">DATETIME NULL</text>
+    <text class="field" x="44" y="260">created_at</text><text class="type" x="334" y="260" text-anchor="end">TIMESTAMP</text>
+  </g>
+
+  <g transform="translate(480 1330)">
+    <rect x="0" y="0" width="1360" height="58" rx="12" fill="#ffffff" stroke="#dce5f0"/>
+    <text class="legend-title" x="20" y="24">KEYS</text>
+    <rect class="badge-pk" x="72" y="10" width="26" height="18" rx="4"/><text class="key pk" x="85" y="23" text-anchor="middle">PK</text><text class="legend" x="106" y="24">Primary key</text>
+    <rect class="badge-fk" x="225" y="10" width="26" height="18" rx="4"/><text class="key fk" x="238" y="23" text-anchor="middle">FK</text><text class="legend" x="259" y="24">Foreign key</text>
+    <rect class="badge-uq" x="382" y="10" width="26" height="18" rx="4"/><text class="key uq" x="395" y="23" text-anchor="middle">UQ</text><text class="legend" x="416" y="24">Unique</text>
+    <line class="edge" x1="520" y1="19" x2="580" y2="19"/><circle class="edge-dot" cx="520" cy="19" r="3"/><circle class="edge-dot" cx="580" cy="19" r="3"/><text class="legend" x="592" y="24">Relationship · 1:N / 1:1</text>
+    <text class="legend" x="20" y="46">Source: Back-end/schema.sql · provider_services resolves the many-to-many provider/service relationship.</text>
+  </g>
+</svg>
