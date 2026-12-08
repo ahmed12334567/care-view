@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import * as controller from '../controllers/notifications.js';
+import * as validators from '../validators/notifications.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', validators.notificationList, validate, controller.list);
+router.post('/', authorize('admin'), validators.createNotification, validate, controller.create);
+router.patch('/read-all', controller.markAllRead);
+router.patch('/:id/read', validators.notificationId, validate, controller.markRead);
+export default router;

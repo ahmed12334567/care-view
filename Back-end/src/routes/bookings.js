@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import * as controller from '../controllers/bookings.js';
+import * as validators from '../validators/bookings.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', validators.bookingHistory, validate, controller.list);
+router.post('/', validators.createBooking, validate, controller.create);
+router.get('/:id', validators.bookingId, validate, controller.get);
+router.patch('/:id/accept', validators.bookingId, validate, controller.transition('accept'));
+router.patch('/:id/reject', validators.bookingId, validate, controller.transition('reject'));
+router.patch('/:id/cancel', validators.cancelBooking, validate, controller.transition('cancel'));
+router.patch('/:id/complete', validators.bookingId, validate, controller.transition('complete'));
+export default router;
