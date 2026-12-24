@@ -358,6 +358,56 @@ function handleMockRequest(path, method, body, isFormData, token) {
     }
   }
 
+  // 6b. Locations, Providers & Public Reviews
+  if (pathname === '/api/locations/governorates' && method === 'GET') {
+    return mockState.governorates || [];
+  }
+
+  if (pathname === '/api/providers' && method === 'GET') {
+    const items = mockState.providers || [];
+    return { items, pagination: { page: 1, limit: 50, total: items.length, pages: 1 } };
+  }
+
+  const providerDetailMatch = pathname.match(/^\/api\/providers\/(\d+)$/);
+  if (providerDetailMatch && method === 'GET') {
+    const id = Number(providerDetailMatch[1]);
+    const provider = (mockState.providers || []).find((p) => p.id === id);
+    if (!provider) throw buildError('مقدم الخدمة غير موجود', [], 404);
+    const providerServices = mockState.services.filter((s) => s.provider_id === id);
+    const availability = (providerServices[0]?.availability || []).map((a) => ({
+      weekday: a.day_of_week,
+      start_time: `${a.start_time}:00`,
+      end_time: `${a.end_time}:00`
+    }));
+    return {
+      ...provider,
+      services: providerServices.map((s) => ({
+        service_id: s.id,
+        name: s.title,
+        category: s.category,
+        description: s.description,
+        duration_minutes: s.duration_minutes,
+        price: s.price
+      })),
+      availability
+    };
+  }
+
+  const providerReviewsMatch = pathname.match(/^\/api\/reviews\/provider\/(\d+)$/);
+  if (providerReviewsMatch && method === 'GET') {
+    const providerId = Number(providerReviewsMatch[1]);
+    const items = (mockState.reviews || []).filter((r) => r.provider_id === providerId);
+    const avg = items.length
+      ? items.reduce((sum, r) => sum + Number(r.rating), 0) / items.length
+      : 0;
+    return {
+      items,
+      pagination: { page: 1, limit: 20, total: items.length, pages: 1 },
+      averageRating: Number(avg.toFixed(2)),
+      reviewCount: items.length
+    };
+  }
+
   // 7. Bookings: List & Create
   if (pathname === '/api/bookings') {
     if (method === 'GET') {
@@ -473,7 +523,7 @@ function handleMockRequest(path, method, body, isFormData, token) {
     if (method === 'POST') {
       let fileName = 'certificate.pdf';
       let fileSize = 184320;
-      let certTitle = 'شهادة PDF مرفوعة';
+      let certTitle = 'شهادة مرفوعة';
 
       if (isFormData && body instanceof FormData) {
         const titleVal = body.get('title');
@@ -482,10 +532,10 @@ function handleMockRequest(path, method, body, isFormData, token) {
         if (fileEntry && typeof fileEntry === 'object' && 'name' in fileEntry) {
           fileName = fileEntry.name || fileName;
           fileSize = fileEntry.size || fileSize;
-          if (!fileName.toLowerCase().endsWith('.pdf')) {
+          if (!/\.(pdf|jpe?g|png)$/i.test(fileName)) {
             throw buildError(
-              'يُسمح فقط برفع ملفات PDF للشهادات المحلية.',
-              [{ field: 'certificates', message: 'يجب أن يكون الملف بصيغة PDF' }],
+              'يُسمح فقط برفع ملفات PDF أو صور JPG/PNG للشهادات.',
+              [{ field: 'certificates', message: 'يجب أن يكون الملف بصيغة PDF أو JPG أو PNG' }],
               400
             );
           }

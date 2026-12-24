@@ -9,7 +9,8 @@ import {
   LogOut,
   LogIn,
   Wifi,
-  WifiOff
+  WifiOff,
+  Users
 } from 'lucide-react';
 
 export default function Navbar({
@@ -22,6 +23,7 @@ export default function Navbar({
 }) {
   const navItems = [
     { id: 'services', label: 'الخدمات', icon: LayoutGrid },
+    { id: 'providers', label: 'مقدمو الخدمة', icon: Users },
     { id: 'bookings', label: 'الحجوزات', icon: CalendarCheck2 },
     { id: 'certificates', label: 'الشهادات', icon: FileBadge2 },
     { id: 'notifications', label: 'الإشعارات', icon: Bell, badge: unreadCount },

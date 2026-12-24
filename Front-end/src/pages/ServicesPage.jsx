@@ -6,18 +6,23 @@ import {
   CalendarPlus,
   RefreshCw,
   Stethoscope,
-  Sparkles
+  Sparkles,
+  MapPin,
+  MessageSquareText
 } from 'lucide-react';
 import { formatCurrency, WEEKDAY_NAMES_AR } from '../utils/datetime';
 
 export default function ServicesPage({
   services,
+  governorates = [],
   loading,
   onRefresh,
-  onSelectServiceForBooking
+  onSelectServiceForBooking,
+  onOpenReviews
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('الكل');
+  const [selectedGovernorate, setSelectedGovernorate] = useState('الكل');
 
   const categories = useMemo(() => {
     const set = new Set(['الكل']);
@@ -27,18 +32,33 @@ export default function ServicesPage({
     return Array.from(set);
   }, [services]);
 
+  const governorateOptions = useMemo(() => {
+    const set = new Set(['الكل']);
+    governorates.forEach((g) => {
+      if (g.name) set.add(g.name);
+    });
+    services.forEach((s) => {
+      if (s.governorate_name) set.add(s.governorate_name);
+    });
+    return Array.from(set);
+  }, [governorates, services]);
+
   const filteredServices = useMemo(() => {
     return services.filter((s) => {
       const catMatch = selectedCategory === 'الكل' || s.category === selectedCategory;
+      const govMatch =
+        selectedGovernorate === 'الكل' || s.governorate_name === selectedGovernorate;
       const q = searchQuery.trim().toLowerCase();
       const qMatch =
         !q ||
         String(s.title || '').toLowerCase().includes(q) ||
         String(s.provider_name || '').toLowerCase().includes(q) ||
+        String(s.governorate_name || '').toLowerCase().includes(q) ||
+        String(s.district_name || '').toLowerCase().includes(q) ||
         String(s.description || '').toLowerCase().includes(q);
-      return catMatch && qMatch;
+      return catMatch && govMatch && qMatch;
     });
-  }, [services, selectedCategory, searchQuery]);
+  }, [services, selectedCategory, selectedGovernorate, searchQuery]);
 
   return (
     <div className="space-y-6">
@@ -73,6 +93,23 @@ export default function ServicesPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {governorateOptions.length > 1 && (
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
+              <MapPin className="h-3.5 w-3.5 text-teal-600" />
+              <select
+                value={selectedGovernorate}
+                onChange={(e) => setSelectedGovernorate(e.target.value)}
+                className="bg-transparent text-xs font-bold text-slate-700 focus:outline-none"
+              >
+                {governorateOptions.map((gov) => (
+                  <option key={gov} value={gov}>
+                    {gov === 'الكل' ? 'كل المحافظات' : gov}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {categories.map((cat) => (
             <button
               key={cat}
@@ -126,20 +163,51 @@ export default function ServicesPage({
                   <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-700">
                     {service.category || 'خدمة رعاية'}
                   </span>
-                  <div className="flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      service.provider_id &&
+                      onOpenReviews?.({
+                        providerId: service.provider_id,
+                        providerName: service.provider_name,
+                        serviceTitle: service.title
+                      })
+                    }
+                    className="flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 transition hover:bg-amber-100"
+                    title="عرض تقييمات العملاء"
+                  >
                     <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    <span>{Number(service.rating_avg || 5).toFixed(1)}</span>
+                    <span>
+                      {Number(service.reviews_count || 0) > 0
+                        ? Number(service.rating_avg || 0).toFixed(1)
+                        : 'جديد'}
+                    </span>
                     <span className="text-[11px] font-normal text-amber-600">
                       ({service.reviews_count || 0})
                     </span>
-                  </div>
+                  </button>
                 </div>
 
                 <h2 className="mt-3 text-lg font-extrabold text-slate-900">{service.title}</h2>
-                <p className="mt-1 text-xs font-semibold text-slate-500">
-                  مقدم الخدمة: <span className="text-slate-700">{service.provider_name}</span>
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-500">
+                  <span>
+                    مقدم الخدمة: <span className="text-slate-700">{service.provider_name}</span>
+                  </span>
+                  {service.governorate_name && (
+                    <span className="inline-flex items-center gap-1 text-teal-700">
+                      <MapPin className="h-3 w-3" />
+                      <span>
+                        {[service.governorate_name, service.district_name].filter(Boolean).join(' - ')}
+                      </span>
+                    </span>
+                  )}
+                </div>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{service.description}</p>
+                {service.provider_bio && (
+                  <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-500">
+                    {service.provider_bio}
+                  </p>
+                )}
 
                 {Array.isArray(service.availability) && service.availability.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -170,14 +238,32 @@ export default function ServicesPage({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectServiceForBooking(service)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-teal-700"
-                >
-                  <CalendarPlus className="h-4 w-4" />
-                  <span>احجز موعدًا</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  {service.provider_id && onOpenReviews && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenReviews({
+                          providerId: service.provider_id,
+                          providerName: service.provider_name,
+                          serviceTitle: service.title
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                    >
+                      <MessageSquareText className="h-3.5 w-3.5 text-amber-500" />
+                      <span>التقييمات</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectServiceForBooking(service)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-teal-700"
+                  >
+                    <CalendarPlus className="h-4 w-4" />
+                    <span>احجز موعدًا</span>
+                  </button>
+                </div>
               </div>
             </article>
           ))}

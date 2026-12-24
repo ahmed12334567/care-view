@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import BookingModal from './components/BookingModal';
+import ReviewsModal from './components/ReviewsModal';
 import ServicesPage from './pages/ServicesPage';
+import ProvidersPage from './pages/ProvidersPage';
 import BookingsPage from './pages/BookingsPage';
 import CertificatesPage from './pages/CertificatesPage';
 import NotificationsPage from './pages/NotificationsPage';
@@ -26,15 +28,19 @@ export default function App() {
   });
 
   const [services, setServices] = useState([]);
+  const [providers, setProviders] = useState([]);
+  const [governorates, setGovernorates] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [certificates, setCertificates] = useState([]);
   const [notifications, setNotifications] = useState([]);
 
   const [loadingServices, setLoadingServices] = useState(false);
+  const [loadingProviders, setLoadingProviders] = useState(false);
   const [loadingBookings, setLoadingBookings] = useState(false);
   const [loadingCerts, setLoadingCerts] = useState(false);
 
   const [bookingModalService, setBookingModalService] = useState(null);
+  const [reviewsModalTarget, setReviewsModalTarget] = useState(null);
   const [toast, setToast] = useState(null);
 
   const showToast = useCallback((text, type = 'success') => {
@@ -65,6 +71,27 @@ export default function App() {
       setLoadingServices(false);
     }
   }, [showToast]);
+
+  const fetchProviders = useCallback(async () => {
+    setLoadingProviders(true);
+    try {
+      const { data } = await apiRequest('/api/providers?limit=50');
+      setProviders(Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : []);
+    } catch {
+      setProviders([]);
+    } finally {
+      setLoadingProviders(false);
+    }
+  }, []);
+
+  const fetchGovernorates = useCallback(async () => {
+    try {
+      const { data } = await apiRequest('/api/locations/governorates');
+      setGovernorates(Array.isArray(data) ? data : []);
+    } catch {
+      setGovernorates([]);
+    }
+  }, []);
 
   const fetchBookings = useCallback(async () => {
     setLoadingBookings(true);
@@ -117,10 +144,12 @@ export default function App() {
 
   useEffect(() => {
     fetchServices();
+    fetchProviders();
+    fetchGovernorates();
     fetchBookings();
     fetchCertificates();
     fetchNotifications();
-  }, [fetchServices, fetchBookings, fetchCertificates, fetchNotifications, user]);
+  }, [fetchServices, fetchProviders, fetchGovernorates, fetchBookings, fetchCertificates, fetchNotifications, user]);
 
   // Auth handlers
   const handleLogin = async (credentials) => {
@@ -196,7 +225,7 @@ export default function App() {
       body: reviewPayload,
       requiresAuth: true
     });
-    await Promise.all([fetchBookings(), fetchServices()]);
+    await Promise.all([fetchBookings(), fetchServices(), fetchProviders()]);
     showToast('شكرًا لك! تم تسجيل تقييمك للخدمة.');
   };
 
@@ -209,7 +238,7 @@ export default function App() {
       requiresAuth: true
     });
     await fetchCertificates();
-    showToast('تم رفع ملف الشهادة PDF بنجاح.');
+    showToast('تم رفع الشهادة بنجاح.');
   };
 
   const handleDeleteCertificate = async (certId) => {
@@ -303,9 +332,28 @@ export default function App() {
         {activeTab === 'services' && (
           <ServicesPage
             services={services}
+            governorates={governorates}
             loading={loadingServices}
-            onRefresh={fetchServices}
+            onRefresh={() => {
+              fetchServices();
+              fetchGovernorates();
+            }}
             onSelectServiceForBooking={handleSelectServiceForBooking}
+            onOpenReviews={setReviewsModalTarget}
+          />
+        )}
+
+        {activeTab === 'providers' && (
+          <ProvidersPage
+            providers={providers}
+            governorates={governorates}
+            loading={loadingProviders}
+            onRefresh={() => {
+              fetchProviders();
+              fetchGovernorates();
+            }}
+            onSelectServiceForBooking={handleSelectServiceForBooking}
+            onOpenReviews={setReviewsModalTarget}
           />
         )}
 
@@ -364,6 +412,11 @@ export default function App() {
         service={bookingModalService}
         onClose={() => setBookingModalService(null)}
         onConfirmBooking={handleConfirmBooking}
+      />
+
+      <ReviewsModal
+        target={reviewsModalTarget}
+        onClose={() => setReviewsModalTarget(null)}
       />
     </div>
   );

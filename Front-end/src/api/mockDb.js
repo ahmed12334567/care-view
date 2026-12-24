@@ -27,6 +27,64 @@ const pastIso = (daysAgo, utcHour = 14, utcMin = 0) => {
 
 export function createInitialMockState() {
   return {
+    governorates: [
+      { id: 1, name: 'القليوبية' },
+      { id: 2, name: 'الشرقية' },
+      { id: 3, name: 'الدقهلية' },
+      { id: 4, name: 'القاهرة' },
+      { id: 5, name: 'الجيزة' },
+      { id: 6, name: 'الإسكندرية' }
+    ],
+    providers: [
+      {
+        id: 11,
+        name: 'أ. خالد العتيبي',
+        bio: 'أخصائي علاج طبيعي وتأهيل حركي بعد الإصابات والعمليات الجراحية.',
+        verification_status: 'approved',
+        governorate_id: 5,
+        governorate_name: 'الجيزة',
+        district_name: 'الدقي',
+        village_name: 'ميدان المساحة',
+        average_rating: 4.9,
+        review_count: 1
+      },
+      {
+        id: 12,
+        name: 'د. نورة السالم',
+        bio: 'استشارية طب الأسرة ورعاية كبار السن والتغذية العلاجية.',
+        verification_status: 'approved',
+        governorate_id: 6,
+        governorate_name: 'الإسكندرية',
+        district_name: 'سموحة',
+        village_name: 'منطقة سيدي جابر',
+        average_rating: 4.8,
+        review_count: 1
+      },
+      {
+        id: 13,
+        name: 'ممرض قانوني / ماجد الشمري',
+        bio: 'ممرض قانوني بخبرة 9 سنوات في الرعاية التمريضية المنزلية والعناية بالجروح.',
+        verification_status: 'approved',
+        governorate_id: 4,
+        governorate_name: 'القاهرة',
+        district_name: 'مدينة نصر',
+        village_name: 'الحي السابع',
+        average_rating: 4.7,
+        review_count: 1
+      },
+      {
+        id: 14,
+        name: 'أ. د. ليلى القحطاني',
+        bio: 'استشارية صحة نفسية وإرشاد أسري بسرية تامة.',
+        verification_status: 'approved',
+        governorate_id: 5,
+        governorate_name: 'الجيزة',
+        district_name: 'الشيخ زايد',
+        village_name: 'الحي الأول',
+        average_rating: 5.0,
+        review_count: 1
+      }
+    ],
     users: [
       {
         id: 1,
@@ -54,6 +112,10 @@ export function createInitialMockState() {
         category: 'العلاج الطبيعي',
         provider_id: 11,
         provider_name: 'أ. خالد العتيبي',
+        governorate_id: 5,
+        governorate_name: 'الجيزة',
+        district_name: 'الدقي',
+        provider_bio: 'أخصائي علاج طبيعي وتأهيل حركي بعد الإصابات والعمليات الجراحية.',
         duration_minutes: 60,
         price: 250,
         rating_avg: 4.9,
@@ -71,6 +133,10 @@ export function createInitialMockState() {
         category: 'التغذية العلاجية',
         provider_id: 12,
         provider_name: 'د. نورة السالم',
+        governorate_id: 6,
+        governorate_name: 'الإسكندرية',
+        district_name: 'سموحة',
+        provider_bio: 'استشارية طب الأسرة ورعاية كبار السن والتغذية العلاجية.',
         duration_minutes: 45,
         price: 180,
         rating_avg: 4.8,
@@ -88,6 +154,10 @@ export function createInitialMockState() {
         category: 'الرعاية التمريضية',
         provider_id: 13,
         provider_name: 'ممرض قانوني / ماجد الشمري',
+        governorate_id: 4,
+        governorate_name: 'القاهرة',
+        district_name: 'مدينة نصر',
+        provider_bio: 'ممرض قانوني بخبرة 9 سنوات في الرعاية التمريضية المنزلية والعناية بالجروح.',
         duration_minutes: 60,
         price: 220,
         rating_avg: 4.7,
@@ -105,6 +175,10 @@ export function createInitialMockState() {
         category: 'الإرشاد النفسي',
         provider_id: 14,
         provider_name: 'أ. د. ليلى القحطاني',
+        governorate_id: 5,
+        governorate_name: 'الجيزة',
+        district_name: 'الشيخ زايد',
+        provider_bio: 'استشارية صحة نفسية وإرشاد أسري بسرية تامة.',
         duration_minutes: 50,
         price: 300,
         rating_avg: 5.0,
@@ -179,6 +253,26 @@ export function createInitialMockState() {
         status: 'cancelled',
         notes: 'تم الإلغاء لتعديل الموعد',
         review: null
+      }
+    ],
+    reviews: [
+      {
+        id: 1,
+        booking_id: 503,
+        provider_id: 14,
+        rating: 5,
+        comment: 'جلسة منظمة ومريحة جدًا والمواعيد دقيقة.',
+        customer_name: 'أحمد منصور',
+        created_at: pastIso(11, 16, 0)
+      },
+      {
+        id: 2,
+        booking_id: 501,
+        provider_id: 11,
+        rating: 5,
+        comment: 'تحسن واضح بعد الجلسة مع متابعة دقيقة.',
+        customer_name: 'سارة محمود',
+        created_at: pastIso(4, 12, 0)
       }
     ],
     certificates: [
