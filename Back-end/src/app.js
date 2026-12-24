@@ -12,6 +12,7 @@ import catalogRoutes from './routes/catalog.js';
 import bookingRoutes from './routes/bookings.js';
 import reviewRoutes from './routes/reviews.js';
 import notificationRoutes from './routes/notifications.js';
+import certificateRoutes from './routes/certificates.js';
 import adminRoutes from './routes/admin.js';
 import uploadRoutes from './routes/uploads.js';
 
@@ -39,6 +40,7 @@ app.use('/api/services', catalogRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/certificates', certificateRoutes);
 app.use('/api/admin', adminRoutes);
 app.use(notFound);
 app.use(errorHandler);

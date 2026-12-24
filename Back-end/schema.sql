@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(254) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   phone VARCHAR(30) NULL,
+  bio TEXT NULL,
   role ENUM('user','provider','admin') NOT NULL DEFAULT 'user',
   governorate_id INT UNSIGNED NULL,
   district_id INT UNSIGNED NULL,
@@ -83,9 +84,25 @@ CREATE TABLE IF NOT EXISTS provider_certificates (
   CONSTRAINT fk_certificate_provider FOREIGN KEY (provider_id) REFERENCES providers(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS certificates (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  url VARCHAR(2048) NOT NULL,
+  public_id VARCHAR(255) NOT NULL,
+  original_name VARCHAR(255) NOT NULL,
+  file_size_bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_cert_user (user_id, created_at, id),
+  CONSTRAINT fk_cert_user FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS services (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL UNIQUE,
+  category VARCHAR(120) NULL,
+  provider_name VARCHAR(120) NULL,
+  default_provider_id INT UNSIGNED NULL,
   description TEXT NULL,
   base_price DECIMAL(10,2) NOT NULL,
   duration_minutes SMALLINT UNSIGNED NOT NULL,
@@ -93,6 +110,7 @@ CREATE TABLE IF NOT EXISTS services (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   KEY idx_service_active (is_active, id),
+  CONSTRAINT fk_service_default_provider FOREIGN KEY (default_provider_id) REFERENCES providers(id),
   CONSTRAINT chk_service_price CHECK (base_price >= 0),
   CONSTRAINT chk_service_duration CHECK (duration_minutes BETWEEN 15 AND 720)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

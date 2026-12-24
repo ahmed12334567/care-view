@@ -32,6 +32,6 @@ export const env = Object.freeze({
   jwtTtlSeconds: integer('JWT_TTL_SECONDS', 86400, 60, 2592000),
   bcryptRounds: integer('BCRYPT_ROUNDS', 12, 10, 14),
   trustProxyHops: integer('TRUST_PROXY_HOPS', 0, 0, 10),
-  corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:5173')
+  corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:5173,http://127.0.0.1:5173')
     .split(',').map(value => value.trim()).filter(Boolean)
 });

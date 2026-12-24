@@ -24,24 +24,75 @@ async function assertAvailable(connection, providerId, start, end) {
   if (!availability) throw new AppError(409, 'Requested time is outside provider availability');
 }
 
+async function resolveProviderForService(connection, serviceId, actorId, start) {
+  const [[service]] = await connection.execute(
+    'SELECT id, duration_minutes, default_provider_id FROM services WHERE id = ? AND is_active = 1',
+    [serviceId]
+  );
+  if (!service) throw new AppError(404, 'Service not found');
+
+  const [candidates] = await connection.execute(
+    `SELECT p.id, p.user_id
+     FROM providers p
+     JOIN users u ON u.id = p.user_id
+     LEFT JOIN provider_services ps ON ps.provider_id = p.id AND ps.service_id = ?
+     WHERE p.verification_status = 'approved'
+       AND u.is_active = 1
+       AND u.deleted_at IS NULL
+       AND (p.id = ? OR ps.service_id = ?)
+     ORDER BY (p.id = ?) DESC, p.id ASC`,
+    [serviceId, service.default_provider_id || 0, serviceId, service.default_provider_id || 0]
+  );
+  const nonSelf = candidates.filter(c => c.user_id !== actorId);
+  if (!nonSelf.length) {
+    if (candidates.length) throw new AppError(422, 'You cannot book your own services');
+    throw new AppError(404, 'Approved provider not found for this service');
+  }
+  if (nonSelf.length === 1) return nonSelf[0].id;
+
+  const end = new Date(start.getTime() + service.duration_minutes * 60000);
+  if (start.toISOString().slice(0, 10) === end.toISOString().slice(0, 10)) {
+    const startTime = start.toISOString().slice(11, 19);
+    const endTime = end.toISOString().slice(11, 19);
+    for (const candidate of nonSelf) {
+      const [[avail]] = await connection.execute(
+        'SELECT id FROM provider_availability WHERE provider_id = ? AND weekday = ? AND start_time <= ? AND end_time >= ? LIMIT 1',
+        [candidate.id, start.getUTCDay(), startTime, endTime]
+      );
+      if (avail) return candidate.id;
+    }
+  }
+  return nonSelf[0].id;
+}
+
 export async function create(actor, body) {
   const start = new Date(body.startAt);
   if (!Number.isFinite(start.getTime()) || start <= new Date()) throw new AppError(422, 'Booking start must be in the future');
   return withTransaction(async connection => {
+    const targetProviderId = body.providerId || await resolveProviderForService(connection, body.serviceId, actor.id, start);
     // All booking writers acquire this row first; this serializes overlap checks.
-    const provider = await repository.lockProvider(connection, body.providerId);
+    const provider = await repository.lockProvider(connection, targetProviderId);
     if (!provider || provider.verification_status !== 'approved') throw new AppError(404, 'Approved provider not found');
     if (provider.user_id === actor.id) throw new AppError(422, 'You cannot book your own services');
     await lockParticipants(connection, actor.id, provider.user_id);
     if (start <= new Date()) throw new AppError(422, 'Booking start must be in the future');
-    const [[service]] = await connection.execute('SELECT ps.price, s.duration_minutes FROM provider_services ps JOIN services s ON s.id = ps.service_id WHERE ps.provider_id = ? AND ps.service_id = ? AND s.is_active = 1 FOR UPDATE', [body.providerId, body.serviceId]);
+    const [[service]] = body.providerId
+      ? await connection.execute(
+          'SELECT ps.price, s.duration_minutes FROM provider_services ps JOIN services s ON s.id = ps.service_id WHERE ps.provider_id = ? AND ps.service_id = ? AND s.is_active = 1 FOR UPDATE',
+          [targetProviderId, body.serviceId]
+        )
+      : await connection.execute(
+          'SELECT COALESCE(ps.price, s.base_price) AS price, s.duration_minutes FROM services s LEFT JOIN provider_services ps ON ps.service_id = s.id AND ps.provider_id = ? WHERE s.id = ? AND s.is_active = 1 AND (ps.provider_id IS NOT NULL OR s.default_provider_id = ?) FOR UPDATE',
+          [targetProviderId, body.serviceId, targetProviderId]
+        );
     if (!service) throw new AppError(404, 'Provider does not offer this active service');
     const end = new Date(start.getTime() + service.duration_minutes * 60000);
     await assertAvailable(connection, provider.id, start, end);
     const startAt = toSql(start);
     const endAt = toSql(end);
     if (await repository.findOverlap(connection, provider.id, actor.id, startAt, endAt)) throw new AppError(409, 'Provider or customer already has an overlapping booking');
-    const id = await repository.insertBooking(connection, [actor.id, provider.id, body.serviceId, startAt, endAt, service.price, body.address, body.notes || null]);
+    const bookingAddress = body.address?.trim() || 'العنوان المسجل بالحساب';
+    const id = await repository.insertBooking(connection, [actor.id, provider.id, body.serviceId, startAt, endAt, service.price, bookingAddress, body.notes || null]);
     await createNotification(connection, { userId: provider.user_id, type: 'booking_created', title: 'New booking request', message: 'You have received a new booking request.', bookingId: id });
     await createNotification(connection, { userId: actor.id, type: 'booking_created', title: 'Booking requested', message: 'Your booking request is waiting for provider acceptance.', bookingId: id });
     return repository.findBooking(id, connection);
@@ -54,9 +105,11 @@ export async function get(actor, id) {
   return booking;
 }
 
-export async function list(actor, query) {
-  const paging = getPagination(query);
+export async function list(actor, query, { forcePaginated = false } = {}) {
+  const unpaginated = !forcePaginated && query.page === undefined && query.limit === undefined;
+  const paging = unpaginated ? { page: 1, limit: 100, offset: 0 } : getPagination(query);
   const { items, total } = await repository.history(actor, query, paging);
+  if (unpaginated) return items;
   return paginated(items, total, paging.page, paging.limit);
 }
 

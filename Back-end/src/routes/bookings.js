@@ -12,4 +12,5 @@ router.patch('/:id/accept', validators.bookingId, validate, controller.transitio
 router.patch('/:id/reject', validators.bookingId, validate, controller.transition('reject'));
 router.patch('/:id/cancel', validators.cancelBooking, validate, controller.transition('cancel'));
 router.patch('/:id/complete', validators.bookingId, validate, controller.transition('complete'));
+router.post('/:id/review', validators.createBookingReview, validate, controller.review);
 export default router;

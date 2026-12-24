@@ -19,6 +19,7 @@ export async function updateProfile(userId, data) {
       name: data.name ?? user.name,
       email: data.email ?? user.email,
       phone: Object.hasOwn(data, 'phone') ? data.phone : user.phone,
+      bio: Object.hasOwn(data, 'bio') ? data.bio : user.bio,
       governorateId: Object.hasOwn(data, 'governorateId') ? data.governorateId : user.governorate_id,
       districtId: Object.hasOwn(data, 'districtId') ? data.districtId : user.district_id,
       villageId: Object.hasOwn(data, 'villageId') ? data.villageId : user.village_id
@@ -44,7 +45,7 @@ export async function deleteAccount(userId, password) {
     );
     if (active.length) throw new AppError(409, 'Cancel or finish active bookings before deleting the account');
     await connection.execute(
-      `UPDATE users SET name = 'Deleted user', email = ?, phone = NULL, password_hash = ?,
+      `UPDATE users SET name = 'Deleted user', email = ?, phone = NULL, bio = NULL, password_hash = ?,
        governorate_id = NULL, district_id = NULL, village_id = NULL, is_active = 0, deleted_at = UTC_TIMESTAMP() WHERE id = ?`,
       [`deleted-${userId}-${randomUUID()}@deleted.invalid`, randomUUID(), userId]
     );

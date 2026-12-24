@@ -33,7 +33,7 @@ export async function byUser(userId, executor = pool, lock = false) {
   return row;
 }
 export async function services(providerId, executor = pool) {
-  const [rows] = await executor.execute('SELECT s.id AS service_id, s.name, s.description, s.duration_minutes, ps.price FROM provider_services ps JOIN services s ON s.id = ps.service_id WHERE ps.provider_id = ? AND s.is_active = 1 ORDER BY s.id', [providerId]);
+  const [rows] = await executor.execute('SELECT s.id AS service_id, s.name, s.category, s.description, s.duration_minutes, ps.price FROM provider_services ps JOIN services s ON s.id = ps.service_id WHERE ps.provider_id = ? AND s.is_active = 1 ORDER BY s.id', [providerId]);
   return rows;
 }
 export async function availability(providerId, executor = pool) {

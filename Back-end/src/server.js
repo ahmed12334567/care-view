@@ -1,6 +1,7 @@
 import app from './app.js';
 import { env } from './config/env.js';
 import { pool } from './config/db.js';
+import { ensureSchema, ensureDefaultServiceProviders } from './config/ensureSchema.js';
 
 let server;
 let stopping = false;
@@ -21,6 +22,8 @@ async function shutdown(signal) {
 }
 try {
   await pool.execute('SELECT id FROM users LIMIT 1');
+  await ensureSchema();
+  await ensureDefaultServiceProviders();
   server = app.listen(env.port, () => console.log(`Care View API listening on port ${server.address().port}`));
   server.on('error', error => { console.error(error.message); process.exitCode = 1; void shutdown('server error'); });
   process.on('SIGTERM', () => void shutdown('SIGTERM'));

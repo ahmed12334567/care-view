@@ -2,14 +2,45 @@ import multer from 'multer';
 import AppError from '../utils/AppError.js';
 
 const mimeTypes = new Set(['image/jpeg', 'image/png', 'application/pdf']);
-export const certificateUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024, files: 3, fields: 0, parts: 3 },
-  fileFilter(_req, file, callback) {
-    if (!mimeTypes.has(file.mimetype)) return callback(new AppError(422, 'Only JPEG, PNG, and PDF certificates are supported'));
-    callback(null, true);
-  },
-}).array('certificates', 3);
+const mimeAliases = new Map([
+  ['image/jpg', 'image/jpeg'],
+  ['image/pjpeg', 'image/jpeg'],
+  ['image/x-png', 'image/png'],
+  ['application/x-pdf', 'application/pdf'],
+]);
+const extensionMimes = new Map([
+  ['.jpg', 'image/jpeg'],
+  ['.jpeg', 'image/jpeg'],
+  ['.png', 'image/png'],
+  ['.pdf', 'application/pdf'],
+]);
+
+function normalizeCertificateMime(file) {
+  const raw = String(file.mimetype || '').toLowerCase().trim();
+  if (mimeTypes.has(raw)) return raw;
+  if (mimeAliases.has(raw)) return mimeAliases.get(raw);
+  if (!raw || raw === 'application/octet-stream') {
+    const extMatch = /\.(jpe?g|png|pdf)$/i.exec(file.originalname || '');
+    if (extMatch) return extensionMimes.get(`.${extMatch[1].toLowerCase()}`) || raw;
+  }
+  return raw;
+}
+
+function createCertificateUpload({ fields = 0, parts = 3 } = {}) {
+  return multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024, files: 3, fields, parts },
+    fileFilter(_req, file, callback) {
+      const normalized = normalizeCertificateMime(file);
+      if (!mimeTypes.has(normalized)) return callback(new AppError(422, 'Only JPEG, PNG, and PDF certificates are supported'));
+      file.mimetype = normalized;
+      callback(null, true);
+    },
+  }).array('certificates', 3);
+}
+
+export const certificateUpload = createCertificateUpload({ fields: 0, parts: 3 });
+export const userCertificateUpload = createCertificateUpload({ fields: 5, parts: 8 });
 
 export function validateCertificateFiles(req, _res, next) {
   if (!req.files?.length) return next(new AppError(422, 'Upload at least one certificate using the certificates field'));

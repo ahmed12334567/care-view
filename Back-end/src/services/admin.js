@@ -57,4 +57,4 @@ export async function verifyProvider(actor, id, body) {
   });
 }
 export const statistics = repository.statistics;
-export const bookings = bookingService.list;
+export const bookings = (actor, query) => bookingService.list(actor, query, { forcePaginated: true });
